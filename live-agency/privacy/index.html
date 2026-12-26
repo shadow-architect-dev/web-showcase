@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>プライバシーポリシー | Lumina Studio — LIVE AGENCY (Sample)</title>
+  <meta name="description" content="Lumina Studio（サンプルサイト）のプライバシーポリシー見本ページです。" />
+  <link rel="icon" type="image/svg+xml" href="../assets/sample_logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-main: #f48fb1;
+      --pink-bright: #ff85b5;
+      --pink-deep: #d45d8b;
+      --rose-gold: #c47781;
+      --rose-gold-bright: #e3a7af;
+      --lavender: #cfa6ff;
+      --text-main: #473238;
+      --text-muted: #7c616a;
+      --line-green: #06c755;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(227, 167, 175, 0.56);
+      --shadow-lux: 0 18px 46px rgba(212, 93, 139, 0.13);
+      --radius-pill: 999px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-en: 'Montserrat', sans-serif;
+      --font-jp: 'Zen Maru Gothic', 'Yu Gothic UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font-jp);
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 200, 226, 0.52) 0%, transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(216, 184, 255, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 80% 88%, rgba(190, 226, 255, 0.36) 0%, transparent 45%),
+        #fff9fb;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(227, 167, 175, 0.38);
+    }
+    .header__inner {
+      max-width: 980px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header__brand { display: flex; align-items: center; gap: 10px; }
+    .header__logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--rose-gold-bright);
+      background: #fff;
+    }
+    .header__brand-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.38rem;
+      color: var(--pink-deep);
+      display: block;
+      line-height: 1.05;
+    }
+    .header__brand-sub {
+      font-family: var(--font-en);
+      font-size: 0.55rem;
+      letter-spacing: 0.22em;
+      color: var(--rose-gold);
+      display: block;
+    }
+    .header__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(227, 167, 175, 0.7);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--rose-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .header__back:hover { border-color: var(--pink-main); color: var(--pink-deep); transform: translateY(-1px); }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 20px 76px; }
+    .page-head { text-align: center; margin-bottom: 34px; }
+    .page-head__code {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      color: var(--rose-gold);
+      margin-bottom: 8px;
+    }
+    .page-head__en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.8vw, 2.9rem);
+      letter-spacing: 0.06em;
+      line-height: 1.12;
+      background: linear-gradient(110deg, #d45d8b 0%, #ff85b5 48%, #b584f2 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-head__sub { margin-top: 8px; font-size: 0.92rem; color: var(--rose-gold); letter-spacing: 0.08em; }
+
+    .policy-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow-lux);
+    }
+    .policy-card::before, .policy-card::after { content: ""; position: absolute; width: 20px; height: 20px; pointer-events: none; }
+    .policy-card::before { top: 12px; left: 12px; border-top: 1.5px solid rgba(196, 119, 129, 0.6); border-left: 1.5px solid rgba(196, 119, 129, 0.6); border-top-left-radius: 6px; }
+    .policy-card::after { bottom: 12px; right: 12px; border-bottom: 1.5px solid rgba(196, 119, 129, 0.6); border-right: 1.5px solid rgba(196, 119, 129, 0.6); border-bottom-right-radius: 6px; }
+
+    .policy-lead { font-size: 0.93rem; color: var(--text-main); margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px dashed rgba(227, 167, 175, 0.6); }
+    .policy-section { margin-bottom: 28px; }
+    .policy-section:last-of-type { margin-bottom: 0; }
+    .policy-section h2 { font-size: 1.05rem; font-weight: 700; color: var(--pink-deep); margin-bottom: 10px; padding-left: 12px; border-left: 3.5px solid var(--pink-main); line-height: 1.45; }
+    .policy-section p { font-size: 0.91rem; color: var(--text-muted); margin-bottom: 8px; }
+    .policy-section ul { padding-left: 20px; font-size: 0.9rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
+
+    .contact-box {
+      margin-top: 12px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(255, 245, 249, 0.92), rgba(246, 239, 255, 0.85));
+      border: 1px solid rgba(227, 167, 175, 0.58);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+    .policy-date { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(227, 167, 175, 0.35); text-align: right; font-size: 0.82rem; color: var(--rose-gold); }
+
+    .bottom-actions { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--rose-gold-bright);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--rose-gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--pink-main); color: var(--pink-deep); transform: translateY(-2px); }
+
+    .footer { text-align: center; padding: 26px 20px 44px; font-family: var(--font-en); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--rose-gold); }
+
+    @media (max-width: 600px) {
+      .container { padding: 32px 14px 56px; }
+      .policy-card { padding: 26px 18px; border-radius: 20px; }
+      .header__back { padding: 7px 12px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="../" class="header__brand">
+        <img src="../assets/sample_logo.svg" alt="Lumina Studio" class="header__logo" />
+        <div>
+          <span class="header__brand-name">Lumina Studio</span>
+          <span class="header__brand-sub">SAMPLE DEMO // LIVE AGENCY</span>
+        </div>
+      </a>
+      <a href="../" class="header__back">&larr; トップへ戻る</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="page-head__code">LEGAL // SAMPLE PRIVACY POLICY</span>
+      <h1 class="page-head__en">PRIVACY POLICY</h1>
+      <p class="page-head__sub">個人情報保護方針（サンプル見本）</p>
+    </div>
+
+    <article class="policy-card">
+      <p class="policy-lead">
+        Lumina Studio（以下「当事務所」といいます。※本ページは制作サンプル用の見本テキストです）は、当事務所が運営する公式Webサイトおよびマネジメント事業を通じてお預かりする個人情報の重要性を認識し、関係法令を遵守のうえ適切な保護と管理に努めます。
+      </p>
+
+      <section class="policy-section">
+        <h2>第1条（取得する個人情報）</h2>
+        <p>当事務所は、応募受付・事前のご相談・企業案件のお問い合わせ等に際し、以下の情報を適法かつ公正な手段により取得することがあります。</p>
+        <ul>
+          <li>氏名、活動名、生年月日、性別等の基本情報</li>
+          <li>メールアドレス、電話番号、SNSアカウント情報</li>
+          <li>お問い合わせ内容および業務遂行上ご提供いただく情報</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>第2条（個人情報の利用目的）</h2>
+        <p>取得した個人情報は、応募受付・面談連絡、マネジメントおよび育成支援、企業様からのお問い合わせ対応、サービス品質向上および法令対応の目的で利用いたします。</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>第3条（個人情報の第三者提供および安全管理）</h2>
+        <p>法令に基づく場合等を除き、あらかじめご本人の同意なく第三者へ提供いたしません。また、アクセス権限管理・SSL暗号化通信等により適切な安全管理措置を講じます。</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>第4条（Cookie・アクセス解析ツールの利用）</h2>
+        <p>本サイトでは利用状況把握のためアクセス解析ツールを利用することがあります。収集データは匿名であり個人を特定するものではありません。</p>
+      </section>
+
+      <section class="policy-section">
+        <h2>第5条（お問い合わせ窓口・サンプル表記）</h2>
+        <div class="contact-box">
+          <strong>Lumina Studio（サンプルサイト） お問い合わせ窓口</strong><br />
+          運営者：Sample Creative LLC（架空のサンプル表記）<br />
+          所在地：東京都渋谷区〇〇 1-2-3（サンプル）<br />
+          メール：info@example.com（サンプル）
+        </div>
+      </section>
+
+      <p class="policy-date">※本番制作時は、クライアント様の事業内容・運営情報に合わせて正式な条文を作成いたします。</p>
+    </article>
+
+    <div class="bottom-actions">
+      <a href="../" class="btn-outline">&larr; サンプルトップへ戻る</a>
+      <a href="../c/luna/" class="btn-outline">所属クリエイター見本ページを見る</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Lumina Studio (Portfolio Sample by shadow-architect-dev).
+  </footer>
+</body>
+</html>

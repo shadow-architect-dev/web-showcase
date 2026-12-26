@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Showcase | shadow-architect-dev</title>
+  <meta name="description" content="shadow-architect-dev による Webデザイン・フロントエンド実装のコンセプト＆サンプルギャラリー。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Web Showcase | shadow-architect-dev" />
+  <meta property="og:description" content="Webデザイン・モーション演出・レスポンシブ設計のサンプルサイト一覧。" />
+  <meta name="theme-color" content="#0b0d14" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f2a7c3'/%3E%3Cstop offset='55%25' stop-color='%23a992ff'/%3E%3Cstop offset='100%25' stop-color='%236dd5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d1018'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Montserrat,sans-serif' font-weight='700' font-size='24' fill='url(%23g)'%3ESA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #090b12;
+      --bg-surface: rgba(20, 24, 37, 0.72);
+      --bg-surface-strong: rgba(24, 29, 46, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-glow: rgba(242, 167, 195, 0.42);
+      --text-primary: #f4f6fb;
+      --text-secondary: #a6aec5;
+      --text-muted: #6f7894;
+      --accent-rose: #f29ec0;
+      --accent-violet: #a992ff;
+      --accent-cyan: #72d7ff;
+      --grad-brand: linear-gradient(120deg, #f29ec0 0%, #b59bff 52%, #72d7ff 100%);
+      --font-en: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-jp: 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-jp);
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      overflow-x: hidden;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Background */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 68% 50% at 14% 12%, rgba(242, 158, 192, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 62% 52% at 86% 18%, rgba(169, 146, 255, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 58% 48% at 52% 94%, rgba(114, 215, 255, 0.11) 0%, transparent 62%),
+        var(--bg-base);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 24%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.18) 72%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 11, 18, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(242, 158, 192, 0.45);
+      color: var(--accent-rose);
+      box-shadow: 0 0 20px rgba(242, 158, 192, 0.16);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand__name {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+    }
+
+    .brand__sub {
+      font-family: var(--font-en);
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .header__nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header__link {
+      font-family: var(--font-en);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .header__link:hover {
+      color: var(--text-primary);
+    }
+
+    .header__pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .header__pill:hover {
+      border-color: var(--border-glow);
+      background: rgba(242, 158, 192, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 48px;
+      text-align: center;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent-rose);
+      margin-bottom: 22px;
+    }
+
+    .hero__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      box-shadow: 0 0 10px var(--accent-rose);
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .hero__title {
+      font-family: var(--font-en);
+      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.16;
+      margin-bottom: 18px;
+    }
+
+    .hero__title-accent {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero__desc {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .hero__stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-chip strong {
+      font-family: var(--font-en);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Section Heading */
+    .section {
+      padding: 28px 0 64px;
+    }
+
+    .section__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section__label {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-violet);
+      margin-bottom: 6px;
+    }
+
+    .section__title {
+      font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background: rgba(242, 158, 192, 0.16);
+      border-color: var(--border-glow);
+      color: var(--text-primary);
+    }
+
+    /* Featured Showcase Card */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      grid-column: span 12;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.56), 0 0 36px rgba(242, 158, 192, 0.14);
+    }
+
+    .work-card__media {
+      position: relative;
+      min-height: 360px;
+      background: #141724;
+      overflow: hidden;
+    }
+
+    .work-card__video,
+    .work-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-card__video,
+    .work-card:hover .work-card__img {
+      transform: scale(1.035);
+    }
+
+    .work-card__media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 18, 0.2) 0%, rgba(9, 11, 18, 0.04) 45%, rgba(9, 11, 18, 0.76) 100%);
+      pointer-events: none;
+    }
+
+    .work-card__badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(9, 11, 18, 0.72);
+      border: 1px solid rgba(242, 158, 192, 0.5);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffdbe9;
+    }
+
+    .work-card__preview-strip {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(12, 15, 25, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .work-card__mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .work-card__mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      border: 1.5px solid rgba(242, 158, 192, 0.75);
+      flex-shrink: 0;
+    }
+
+    .work-card__mini-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .work-card__mini-sub {
+      font-family: var(--font-en);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      color: #ffd6e6;
+    }
+
+    .work-card__thumbs {
+      display: flex;
+      align-items: center;
+    }
+
+    .work-card__thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #121521;
+      margin-left: -8px;
+      background: #1f2436;
+    }
+
+    .work-card__thumb:first-child {
+      margin-left: 0;
+    }
+
+    .work-card__body {
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .work-card__meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .work-card__no {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-rose);
+    }
+
+    .work-card__cat {
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(169, 146, 255, 0.14);
+      border: 1px solid rgba(169, 146, 255, 0.34);
+      font-family: var(--font-en);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #d6caff;
+    }
+
+    .work-card__title {
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .work-card__desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .work-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, #f07fb0 0%, #c86497 55%, #9979f2 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(212, 93, 139, 0.32);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(212, 93, 139, 0.44);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+    }
+
+    .btn--ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      background: rgba(242, 158, 192, 0.1);
+    }
+
+    /* Coming Soon Cards */
+    .soon-card {
+      grid-column: span 6;
+      padding: 28px 26px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 20, 32, 0.48);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .soon-card:hover {
+      border-color: rgba(169, 146, 255, 0.35);
+      background: rgba(20, 25, 40, 0.62);
+    }
+
+    .soon-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .soon-card__no {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .soon-card__status {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: var(--font-en);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .soon-card__title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .soon-card__desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cap-card {
+      padding: 24px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cap-card__num {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .cap-card__title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cap-card__text {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 34px 0 42px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .footer__note {
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+    }
+
+    .footer__copy {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .work-card {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card__media {
+        min-height: 290px;
+      }
+
+      .work-card__body {
+        padding: 26px 22px;
+      }
+
+      .soon-card {
+        grid-column: span 12;
+      }
+
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header__nav {
+        gap: 10px;
+      }
+
+      .header__link {
+        display: none;
+      }
+
+      .hero {
+        padding: 52px 0 34px;
+      }
+
+      .work-card__actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="./" class="brand">
+        <span class="brand__mark">SA</span>
+        <span class="brand__text">
+          <span class="brand__name">WEB SHOWCASE</span>
+          <span class="brand__sub">BY SHADOW-ARCHITECT-DEV</span>
+        </span>
+      </a>
+      <nav class="header__nav" aria-label="メインナビゲーション">
+        <a href="#works" class="header__link">WORKS</a>
+        <a href="#capabilities" class="header__link">CAPABILITIES</a>
+        <a href="https://github.com/shadow-architect-dev" target="_blank" rel="noopener noreferrer" class="header__pill">
+          GitHub ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero__eyebrow">
+          <span class="hero__dot"></span>
+          INTERACTIVE WEB CONCEPTS &amp; SAMPLES
+        </div>
+        <h1 class="hero__title">
+          Crafted Web <span class="hero__title-accent">Showcase</span>
+        </h1>
+        <p class="hero__desc">
+          ブランドの世界観づくりから、動画・モーション演出、スマートフォン最適化、高速な静的配信まで一貫して設計した制作サンプル集です。<br />
+          実際のブラウザ上で操作感やアニメーションをご確認いただけます。
+        </p>
+        <div class="hero__stats">
+          <span class="stat-chip"><strong>PC / Mobile</strong> レスポンシブ設計</span>
+          <span class="stat-chip"><strong>Motion &amp; Video</strong> リッチ演出対応</span>
+          <span class="stat-chip"><strong>Fast Static</strong> 高速・低維持費構成</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__label">SAMPLE GALLERY</div>
+            <h2 class="section__title">制作サンプル一覧</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="カテゴリ絞り込み">
+            <button type="button" class="filter-btn is-active" data-filter="all">ALL</button>
+            <button type="button" class="filter-btn" data-filter="live">ENTERTAINMENT</button>
+            <button type="button" class="filter-btn" data-filter="soon">COMING SOON</button>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Concept 01: Lumina Studio -->
+          <article class="work-card" data-category="live">
+            <div class="work-card__media">
+              <video
+                class="work-card__video"
+                autoplay
+                muted
+                loop
+                playsinline
+                poster="./live-agency/assets/hero_sample_poster.jpg"
+              >
+                <source src="./live-agency/assets/hero_sample.mp4" type="video/mp4" />
+              </video>
+              <div class="work-card__media-overlay"></div>
+              <div class="work-card__badge">● LIVE DEMO AVAILABLE</div>
+              <div class="work-card__preview-strip">
+                <div class="work-card__mini-brand">
+                  <img src="./live-agency/assets/sample_logo.svg" alt="Lumina Studio ロゴ" class="work-card__mini-logo" />
+                  <div>
+                    <div class="work-card__mini-title">Lumina Studio</div>
+                    <div class="work-card__mini-sub">LIVE AGENCY SAMPLE</div>
+                  </div>
+                </div>
+                <div class="work-card__thumbs" aria-hidden="true">
+                  <img src="./live-agency/assets/cat_03.jpg" alt="" class="work-card__thumb" />
+                  <img src="./live-agency/assets/cat_01.jpg" alt="" class="work-card__thumb" />
+                  <img src="./live-agency/assets/cat_02.jpg" alt="" class="work-card__thumb" />
+                  <img src="./live-agency/assets/cat_05.jpg" alt="" class="work-card__thumb" />
+                </div>
+              </div>
+            </div>
+
+            <div class="work-card__body">
+              <div>
+                <div class="work-card__meta">
+                  <span class="work-card__no">CONCEPT 01</span>
+                  <span class="work-card__cat">ENTERTAINMENT / AGENCY</span>
+                </div>
+                <h3 class="work-card__title">ライブ配信事務所 公式サイト＆採用LP</h3>
+                <p class="work-card__desc">
+                  ラグジュアリーで華やかな世界観をベースに、ループ動画ヒーロー、3D遠近グリッド、テキストデコード演出、Web Audio SFX、所属クリエイター一覧・個別リンクページまでを一貫設計した架空事務所サンプルです。
+                </p>
+                <div class="tag-list">
+                  <span class="tag">動画ヒーロー＆スライダー</span>
+                  <span class="tag">モーション＆SFX演出</span>
+                  <span class="tag">PC・スマホ体験パリティ</span>
+                  <span class="tag">クリエイター個別LP付属</span>
+                  <span class="tag">プライバシー＆404完備</span>
+                </div>
+              </div>
+
+              <div class="work-card__actions">
+                <a href="./live-agency/" class="btn btn--primary">
+                  サンプルサイトを開く →
+                </a>
+                <a href="./live-agency/c/luna/" class="btn btn--ghost">
+                  クリエイター個別ページを見る
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Upcoming Slots -->
+          <article class="soon-card" data-category="soon">
+            <div class="soon-card__top">
+              <span class="soon-card__no">CONCEPT 02</span>
+              <span class="soon-card__status">COMING SOON</span>
+            </div>
+            <div>
+              <h3 class="soon-card__title">コーポレート / ブランド公式サイト</h3>
+              <p class="soon-card__desc">
+                信頼感と読みやすさを重視した企業・サービス紹介サイトのコンセプトモデルを順次追加予定です。
+              </p>
+            </div>
+          </article>
+
+          <article class="soon-card" data-category="soon">
+            <div class="soon-card__top">
+              <span class="soon-card__no">CONCEPT 03</span>
+              <span class="soon-card__status">COMING SOON</span>
+            </div>
+            <div>
+              <h3 class="soon-card__title">サロン / 店舗向け 集客＆予約LP</h3>
+              <p class="soon-card__desc">
+                メニュー訴求・アクセス案内・LINE予約導線を一体化した店舗向けランディングページのモデルを追加予定です。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__label">APPROACH</div>
+            <h2 class="section__title">制作の特徴</h2>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-card__num">01 // VISUAL &amp; MOTION</div>
+            <h3 class="cap-card__title">ブランドに馴染むリッチ演出</h3>
+            <p class="cap-card__text">
+              動画・スライダー・スクロール連動演出を軽量な実装で組み込み、PC でもスマートフォンでも印象的な第一印象をつくります。
+            </p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-card__num">02 // CONVERSION FLOW</div>
+            <h3 class="cap-card__title">LINE・問い合わせ導線まで設計</h3>
+            <p class="cap-card__text">
+              見た目だけでなく、応募・予約・企業問い合わせ・SNSプロフィール集約ページまで、目的に直結する動線を整理して実装します。
+            </p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-card__num">03 // LIGHTWEIGHT OPS</div>
+            <h3 class="cap-card__title">高速表示＆低コスト運用</h3>
+            <p class="cap-card__text">
+              フレームワーク肥大化を抑えた静的ホスティング構成により、高い表示速度・セキュリティ・ランニングコスト削減を両立します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__note">※ 掲載している各サンプルサイト内の名称・実績・連絡先はすべて架空のデモデータです。</p>
+      <p class="footer__copy">&copy; 2026 shadow-architect-dev — Web Showcase</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('[data-category]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.filter;
+          buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          cards.forEach((card) => {
+            const match = target === 'all' || card.dataset.category === target;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
